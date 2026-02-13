@@ -1,0 +1,65 @@
+const express = require("express");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+
+let alerts = [];
+
+// Rota teste
+app.get("/", (req, res) => {
+  res.send("🚓 SOS Esquadra API ativa");
+});
+
+// Criar alerta SOS
+app.post("/sos", (req, res) => {
+  const { name, phone, location, message } = req.body;
+
+  const alert = {
+    id: Date.now(),
+    name,
+    phone,
+    location,
+    message,
+    time: new Date()
+  };
+
+  alerts.push(alert);
+  console.log("🚨 Novo SOS:", alert);
+
+  res.json({ success: true, alert });
+});
+
+
+
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module '/home/fortuna/Desktop/sos_server/index.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.11.1
+
+// Listar alertas (para polícia)
+app.get("/alerts", (req, res) => {
+  res.json(alerts);
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`🚓 Servidor SOS rodando em http://localhost:${PORT}`);
+});
+
